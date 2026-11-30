@@ -85,12 +85,14 @@ pub mod tests {
                     passed: true,
                     wall_ms,
                     output_tokens: 10,
+                    reasoning_tokens: Some(6),
                 },
                 TaskResult {
                     id: "b".into(),
                     passed,
                     wall_ms: 0,
                     output_tokens: 5,
+                    reasoning_tokens: Some(0),
                 },
             ],
         }
