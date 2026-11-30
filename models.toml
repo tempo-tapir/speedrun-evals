@@ -58,6 +58,13 @@ id = "qwen3-next-80b-a3b-instruct-ud-q4_k_xl"
 url = "https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF/resolve/6688872b7a4e5eb8a121ceea08009530a024ba1d/Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf"
 sha256 = "49e554f954afbfc9f627b8be236adf16c1e51d8e5ecaa0e65ac8ede4e2c41a56"
 
+# The files at the top of this repository only run in Unsloth's own app; the
+# ones under Mainline_Support are the llama.cpp-compatible conversions.
+[[model]]
+id = "inkling-2-mini-ud-q4_k_m"
+url = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/45fd08764f2b0bf16b03a5483a80e5c7aaec8772/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file"
+sha256 = "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae"
+
 # Other quantisations of models above, to show what precision costs and buys.
 
 [[model]]
