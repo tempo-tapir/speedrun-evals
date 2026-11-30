@@ -32,7 +32,8 @@ nix --extra-experimental-features 'nix-command flakes' run github:vrinek/speedru
 SHA-256) and runs the benchmark three times, restarting the runtime in between.
 Each run writes its own file,
 `results/<your-hardware>/<model>--<benchmark>--<time>.json`. Use `--runs N` for
-a different number of runs.
+a different number of runs, and `--benchmark NAME` to run something else than
+`quick`; `speedrun list` shows what exists.
 
 For numbers worth comparing, close other heavy programs first. The tool refuses
 to start when the model does not fit in the GPU memory that is free, because
@@ -44,8 +45,10 @@ the runtime would then quietly run part of it on the CPU.
 - GPUs work through Mesa's Vulkan drivers: AMD and Intel. The proprietary
   NVIDIA driver is not supported yet; without a usable GPU the run uses the CPU
   and the result says so.
-- The only benchmark so far, `quick`, is a small sanity check that strong
-  models all pass. Harder benchmarks are the most useful thing to contribute.
+- `quick` is a small sanity check that strong models all pass, so its chart is
+  flat at the top. `hard` is 21 tasks meant to separate them; it is new and has
+  no results yet, so run it and submit one. Harder benchmarks are still the most
+  useful thing to contribute.
 
 ## Submit your result
 
@@ -64,7 +67,10 @@ Reviewers look for numbers that are out of line with similar hardware.
   [`quick.toml`](benchmarks/quick.toml), and list it in
   [`crates/cli/src/catalog.rs`](crates/cli/src/catalog.rs). Every task has one
   exact answer. Changing an existing benchmark's tasks requires raising its
-  `version`, so old and new results are never mixed.
+  `version`, so old and new results are never mixed. The expected answers of
+  [`hard.toml`](benchmarks/hard.toml) are recomputed by
+  [`crates/core/tests/hard_answers.rs`](crates/core/tests/hard_answers.rs),
+  which is the way to check a new suite's answers too.
 
 ## Develop
 
