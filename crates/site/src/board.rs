@@ -38,13 +38,7 @@ pub fn boards(runs: Vec<RunResult>) -> BTreeMap<String, Board> {
             output_tokens: run.output_tokens(),
             started_at_unix: run.started_at_unix,
             runtime: format!("{} {}", run.runtime.name, run.runtime.version),
-            // ponytail: llama.cpp is the default and stays unnamed; any other runtime is
-            // part of the name, so its runs are their own dots. A runtime column or
-            // filter once there are more than two.
-            model: match run.runtime.name.as_str() {
-                "llama.cpp" => run.model.id,
-                other => format!("{} ({other})", run.model.id),
-            },
+            model: run.model.id,
         });
     }
     for entries in boards.values_mut().flat_map(|board| board.benchmarks.values_mut()) {
@@ -129,15 +123,15 @@ pub mod tests {
     }
 
     #[test]
-    fn a_runtime_other_than_llama_cpp_is_named_beside_the_model() {
+    fn the_runtime_is_kept_apart_from_the_model_name() {
         let mut gufo = run("CPU", "m", 100, true);
         gufo.runtime.name = "gufo".into();
         let boards = boards(vec![run("CPU", "m", 200, true), gufo]);
-        let names: Vec<_> = boards.values().next().unwrap().benchmarks["quick v1"]
+        let seen: Vec<_> = boards.values().next().unwrap().benchmarks["quick v1"]
             .iter()
-            .map(|e| e.model.as_str())
+            .map(|e| (e.model.as_str(), e.runtime.as_str()))
             .collect();
-        assert_eq!(names, ["m (gufo)", "m"]);
+        assert_eq!(seen, [("m", "gufo 1"), ("m", "llama.cpp 1")]);
     }
 
     #[test]
