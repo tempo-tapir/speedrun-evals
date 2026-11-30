@@ -1,0 +1,239 @@
+# Hard: 21 tasks of multi-step arithmetic, code reading, logic, careful
+# instruction following and reading one longer document. Every expected answer
+# is recomputed by crates/core/tests/hard_answers.rs, so a wrong answer in this
+# file fails `cargo test`.
+#
+# The two logic tasks are checked there for a unique solution. The four Rust
+# snippets are run in that test as the same code they show.
+name = "hard"
+version = 1
+instructions = """
+You may reason first. Then finish your reply with a final line of exactly this form:
+ANSWER: <your answer>"""
+max_tokens = 2048
+
+[[task]]
+id = "multi-arith"
+prompt = "What is 127 multiplied by 43, plus 2026? Answer with the number only."
+answer = "7487"
+
+[[task]]
+id = "half-minus"
+prompt = "Take half of the sum of 1357 and 2469, then subtract 825. Answer with the number only."
+answer = "1088"
+
+[[task]]
+id = "hex-mul"
+prompt = "What is 0x7F multiplied by 0b1010, written in decimal? Answer with the number only."
+answer = "1270"
+
+[[task]]
+id = "lcm"
+prompt = "What is the least common multiple of 1071 and 462? Answer with the number only."
+answer = "23562"
+
+[[task]]
+id = "divisibility"
+prompt = "How many integers from 1 to 1000 inclusive are divisible by 3 or by 5, but not by 7? Answer with the number only."
+answer = "401"
+
+[[task]]
+id = "digit-sum"
+prompt = "What is the sum of the decimal digits of 2 raised to the power 20? Answer with the number only."
+answer = "31"
+
+[[task]]
+id = "popcount"
+prompt = "How many bits are set to 1 in the 32-bit binary form of the number 0xDEADBEEF? Answer with the number only."
+answer = "24"
+
+[[task]]
+id = "primes-range"
+prompt = "How many prime numbers are there between 100 and 200, inclusive? Answer with the number only."
+answer = "21"
+
+[[task]]
+id = "rust-iter"
+prompt = '''
+What does this Rust program print?
+
+fn main() {
+    let v: Vec<i32> = (1..=8).filter(|x| x % 3 != 0).map(|x| x * x).collect();
+    println!("{:?}", v);
+}
+
+Write exactly what it prints, with the brackets, commas and spaces.'''
+answer = "[1, 4, 16, 25, 49, 64]"
+
+[[task]]
+id = "rust-dedup"
+prompt = '''
+What does this Rust code print?
+
+let mut v = vec![3, 1, 2, 1];
+v.dedup();
+v.sort();
+println!("{:?}", v);
+
+Write exactly what it prints, with the brackets, commas and spaces.'''
+answer = "[1, 1, 2, 3]"
+
+[[task]]
+id = "rust-push"
+prompt = '''
+What does this Rust code print?
+
+let mut v = vec![1, 2, 3];
+for i in 0..3 {
+    let e = v[i] + 1;
+    v.push(e);
+}
+println!("{:?}", v);
+
+Write exactly what it prints, with the brackets, commas and spaces.'''
+answer = "[1, 2, 3, 2, 3, 4]"
+
+[[task]]
+id = "rust-chars"
+prompt = '''
+What does this Rust code print?
+
+let s = "a1b2c3d";
+let t: String = s.chars().filter(|c| c.is_alphabetic()).rev().collect();
+println!("{t}");
+
+Write exactly what it prints.'''
+answer = "dcba"
+
+[[task]]
+id = "shift-week"
+prompt = '''
+Five colleagues each work exactly one day of a Monday to Friday week, and no two
+work the same day.
+
+- Ana works earlier in the week than Bo.
+- Bo works on the day immediately before Cai.
+- Dee works on Wednesday.
+- Eli works later in the week than Ana.
+
+Who works on Friday? Answer with the name only.'''
+answer = "Cai"
+
+[[task]]
+id = "one-true"
+prompt = '''
+Exactly one of three boxes holds a prize. A sentence is written on each box.
+
+Red box: The prize is not in this box.
+Blue box: The prize is in the red box.
+Green box: The prize is not in this box.
+
+Exactly one of the three sentences is true. Which box holds the prize? Answer
+with the colour only.'''
+answer = "Green"
+
+[[task]]
+id = "machine-loop"
+prompt = '''
+A machine holds two whole numbers, X and N. They start at X = 1 and N = 0. While
+N is less than 5, the machine repeats these two steps in order: add 1 to N, then
+replace X with the remainder when X times 3 is divided by 7.
+
+What is X when the machine stops? Answer with the number only.'''
+answer = "5"
+
+[[task]]
+id = "word-count"
+prompt = '''
+Read the passage between the two lines, then answer the question.
+
+---
+The array logged a signal every ten seconds. A signal was kept only if the same
+pattern came back twice. This signal arrived during the northern survey and was
+checked by hand. The third signal was thrown out as interference from a nearby
+tower. The last signal went to the archive, where signals from that week are
+stored for ten years.
+---
+
+How many times does the word signal appear in the passage, counting any letter
+case and not counting the plural? Answer with the number only.'''
+answer = "5"
+
+[[task]]
+id = "prime-list"
+prompt = '''
+Here are six numbers: 51, 7, 33, 91, 2, 23.
+
+Write down the ones that are prime, smallest first, separated by a comma and a
+space. Answer with the numbers only.'''
+answer = "2, 7, 23"
+
+[[task]]
+id = "wheels"
+prompt = '''
+A shed holds 3 bicycles, 4 cars, 6 tricycles, 2 motorcycles and 5 wheelbarrows.
+
+How many of those vehicles do not have exactly two wheels? Answer with the number
+only.'''
+answer = "15"
+
+[[task]]
+id = "finish-time"
+prompt = '''
+A backup job starts at 09:47 UTC and runs for 113 minutes. A second job starts
+straight after it and runs for 2 hours and 25 minutes.
+
+What time does the second job finish, in UTC? Give the answer as HH:MM.'''
+answer = "14:05"
+
+[[task]]
+id = "invoice-total"
+prompt = '''
+Read the note between the two lines, then answer the question.
+
+---
+Meridian Labs, facilities note of 13 April 2026
+
+The cold room in building B failed during the night of 5 April. The alarm first
+sounded at 02:14 and the repair was finished on 8 April. Two technicians worked
+on it, one from the refrigeration contractor and one from our maintenance team
+of six people.
+
+The courier that brought the replacement part from Rotterdam charged 64 euros
+for the trip. The part itself, a power supply for the compressor, cost 419
+euros. The contractor billed 2.5 hours of work at 96 euros an hour.
+
+The cold room holds 380 sample boxes on 12 shelves. The temperature inside
+reached 9 degrees before it fell again, and 22 boxes were moved to a spare
+fridge for two nights. No sample was lost.
+---
+
+What is the total of these three costs: the courier charge, the cost of the
+part, and the contractor's labour? Answer with the number of euros only.'''
+answer = "723"
+
+[[task]]
+id = "pump-code"
+prompt = '''
+Read the report between the two lines, then answer the question.
+
+---
+Pump house 4, quarterly inspection, 3 March 2026
+
+Four pumps were inspected: R5, R6, R7 and R9. Pump R5 ran for 1180 hours in the
+quarter and needed no work. Pump R6 had a worn impeller replaced on 12 January
+after 940 hours, and its new impeller came from the Utrecht store, order 4471.
+
+Pump R7 ran 1210 hours and was taken off line on 27 February because the flow
+drooped on the second stage. The workshop recalibrated it the next morning and
+recorded the calibration code CAL-8814-B in the maintenance book before putting
+the pump back in service. Oil was changed in all four pumps, 18 litres in total,
+and the old oil went to the drum labelled W3.
+
+Pump R9 is the standby unit and ran only 60 hours. The inspector will return in
+June and will recheck the seals on R6 and R7. The readings of the four pressure
+gauges were 4.1, 4.0, 3.7 and 4.2 bar, and the highest of them was on R5.
+---
+
+What is the calibration code recorded for pump R7? Answer with the code only.'''
+answer = "CAL-8814-B"
