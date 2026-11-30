@@ -60,15 +60,16 @@ pub fn hardware_page(board: &Board) -> String {
     let mut body = format!("<p><a href=\"../index.html\">All hardware</a></p>\n<h1>{label}</h1>\n");
     for (title, entries) in &board.benchmarks {
         body += &format!("<h2>{}</h2>\n{}\n", escape(title), chart(entries));
-        body += "<table>\n<thead><tr><th>Model</th><th>Score</th><th>Time to finish</th><th>Output tokens</th><th>Run on</th></tr></thead>\n<tbody>\n";
+        body += "<table>\n<thead><tr><th>Model</th><th>Score</th><th>Time to finish</th><th>Output tokens</th><th>Run on</th><th>Runtime</th></tr></thead>\n<tbody>\n";
         for e in entries {
             body += &format!(
-                "<tr><td>{}</td><td>{:.0}%</td><td>{}</td><td>{}</td><td>{}</td></tr>\n",
+                "<tr><td>{}</td><td>{:.0}%</td><td>{}</td><td>{}</td><td>{}</td><td class=\"runtime\">{}</td></tr>\n",
                 escape(&e.model),
                 e.score * 100.0,
                 duration(e.wall_ms),
                 e.output_tokens,
-                utc_date(e.started_at_unix)
+                utc_date(e.started_at_unix),
+                escape(&e.runtime)
             );
         }
         body += "</tbody>\n</table>\n";
@@ -133,9 +134,23 @@ mod tests {
         assert!(page.contains("<td>100%</td><td>2.0 s</td>"), "{page}");
         assert!(!page.contains("<bad>"));
         assert!(
-            page.contains("<th>Output tokens</th><th>Run on</th></tr>"),
+            page.contains("<th>Output tokens</th><th>Run on</th><th>Runtime</th></tr>"),
             "no summary columns: every row is one run"
         );
+    }
+
+    #[test]
+    fn hardware_page_shows_each_runs_runtime_and_version() {
+        let mut odd = run("CPU", "m", 1000, true);
+        odd.runtime.version = "<1>".into();
+        let page = hardware_page(boards(vec![run("CPU", "m", 2000, true), odd]).values().next().unwrap());
+        assert!(page.contains("<th>Run on</th><th>Runtime</th></tr>"), "{page}");
+        assert!(page.contains("<td class=\"runtime\">llama.cpp 1</td></tr>"), "{page}");
+        assert!(
+            page.contains("<td class=\"runtime\">llama.cpp &lt;1&gt;</td></tr>"),
+            "{page}"
+        );
+        assert!(!page.contains("<1>"));
     }
 
     #[test]
@@ -143,6 +158,6 @@ mod tests {
         let mut new = run("CPU", "m", 1000, true);
         new.started_at_unix = 1_795_086_923;
         let page = hardware_page(boards(vec![new]).values().next().unwrap());
-        assert!(page.contains("<td>15</td><td>2026-11-19</td></tr>"), "{page}");
+        assert!(page.contains("<td>15</td><td>2026-11-19</td>"), "{page}");
     }
 }

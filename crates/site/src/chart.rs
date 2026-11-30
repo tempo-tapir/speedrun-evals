@@ -131,6 +131,7 @@ mod tests {
             wall_ms,
             output_tokens: 1,
             started_at_unix: 0,
+            runtime: "llama.cpp 1".into(),
         }
     }
 

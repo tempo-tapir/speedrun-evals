@@ -13,6 +13,8 @@ pub struct Entry {
     pub wall_ms: u64,
     pub output_tokens: u64,
     pub started_at_unix: u64,
+    /// Runtime name and version as recorded, e.g. `llama.cpp 1.0.0 (build 12633, commit 9c10c94)`.
+    pub runtime: String,
 }
 
 pub struct Board {
@@ -35,6 +37,7 @@ pub fn boards(runs: Vec<RunResult>) -> BTreeMap<String, Board> {
             wall_ms: run.wall_ms(),
             output_tokens: run.output_tokens(),
             started_at_unix: run.started_at_unix,
+            runtime: format!("{} {}", run.runtime.name, run.runtime.version),
             // ponytail: llama.cpp is the default and stays unnamed; any other runtime is
             // part of the name, so its runs are their own dots. A runtime column or
             // filter once there are more than two.
@@ -135,6 +138,18 @@ pub mod tests {
             .map(|e| e.model.as_str())
             .collect();
         assert_eq!(names, ["m (gufo)", "m"]);
+    }
+
+    #[test]
+    fn every_entry_names_its_runtime_and_version() {
+        let mut newer = run("CPU", "m", 100, true);
+        newer.runtime.version = "2 (build 12633)".into();
+        let boards = boards(vec![run("CPU", "m", 200, true), newer]);
+        let runtimes: Vec<_> = boards.values().next().unwrap().benchmarks["quick v1"]
+            .iter()
+            .map(|e| e.runtime.as_str())
+            .collect();
+        assert_eq!(runtimes, ["llama.cpp 2 (build 12633)", "llama.cpp 1"]);
     }
 
     #[test]
