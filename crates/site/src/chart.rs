@@ -130,6 +130,7 @@ mod tests {
             score,
             wall_ms,
             output_tokens: 1,
+            reasoning_tokens: None,
             started_at_unix: 0,
         }
     }
