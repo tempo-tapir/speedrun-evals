@@ -36,5 +36,5 @@ svg { width: 100%; height: auto; display: block; }
 table { margin-top: 12px; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
 th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
-th:last-child, td.runtime { text-align: left; white-space: normal; min-width: 12em; }
+.runtime { display: block; white-space: normal; color: var(--muted); font-size: 0.8125rem; }
 th { color: var(--muted); font-weight: 500; font-size: 0.875rem; }
