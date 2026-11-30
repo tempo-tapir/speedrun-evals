@@ -14,6 +14,9 @@ pub struct Model {
     pub id: String,
     pub url: String,
     pub sha256: String,
+    /// A llama.cpp built-in chat template, for files whose metadata has none.
+    #[serde(default)]
+    pub chat_template: Option<String>,
 }
 
 #[derive(Deserialize)]
