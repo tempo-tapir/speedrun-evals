@@ -6,7 +6,10 @@ use speedrun_core::Suite;
 
 const MODELS: &str = include_str!("../../../models.toml");
 /// To add a benchmark: add a file under `benchmarks/` and one line here.
-const SUITES: &[&str] = &[include_str!("../../../benchmarks/quick.toml")];
+const SUITES: &[&str] = &[
+    include_str!("../../../benchmarks/quick.toml"),
+    include_str!("../../../benchmarks/hard.toml"),
+];
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -73,6 +76,12 @@ mod tests {
         let names: HashSet<_> = suites.iter().map(|s| &s.name).collect();
         assert_eq!(names.len(), suites.len());
         assert!(suites.iter().all(|s| s.instructions.contains("ANSWER:")));
+    }
+
+    #[test]
+    fn offers_quick_and_hard() {
+        let names: Vec<_> = suites().into_iter().map(|s| s.name).collect();
+        assert_eq!(names, ["quick", "hard"]);
     }
 
     #[test]
