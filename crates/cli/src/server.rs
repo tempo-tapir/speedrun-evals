@@ -40,6 +40,7 @@ impl Engine {
     /// Every layer on the GPU, one request at a time, fixed context so runs compare.
     fn args(self, model: &Path, port: u16) -> Vec<String> {
         let (model, port) = (model.display().to_string(), port.to_string());
+        let context = CONTEXT_TOKENS.to_string();
         let args: Vec<&str> = match self {
             Engine::LlamaCpp => vec![
                 "--model",
@@ -51,7 +52,7 @@ impl Engine {
                 "--gpu-layers",
                 "999",
                 "--ctx-size",
-                "8192",
+                &context,
                 "--parallel",
                 "1",
             ],
@@ -69,7 +70,7 @@ impl Engine {
                 "--served-model-name",
                 MODEL_NAME,
                 "-c",
-                "8192",
+                &context,
             ],
         };
         args.into_iter().map(String::from).collect()
@@ -111,6 +112,9 @@ impl Engine {
             .ok_or(format!("no version in `{binary} --version` output"))
     }
 }
+
+/// Prompt plus answer, in tokens. Fixed so that runs on every machine compare.
+pub const CONTEXT_TOKENS: usize = 8192;
 
 /// llama.cpp lists the GPUs and their free memory whichever engine runs the model.
 const SERVER: &str = "llama-server";

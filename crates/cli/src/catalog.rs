@@ -74,4 +74,23 @@ mod tests {
         assert_eq!(names.len(), suites.len());
         assert!(suites.iter().all(|s| s.instructions.contains("ANSWER:")));
     }
+
+    #[test]
+    fn every_prompt_leaves_room_for_the_whole_answer() {
+        // A prompt that does not fit fails the request and aborts the run; one that
+        // leaves less than max_tokens cuts answers short. Two bytes per token is a
+        // pessimistic guess for English with many digits, and 100 tokens covers the
+        // chat template.
+        for suite in suites() {
+            for task in &suite.tasks {
+                let prompt_tokens = (task.prompt.len() + suite.instructions.len()) / 2 + 100;
+                assert!(
+                    prompt_tokens + suite.max_tokens as usize <= crate::server::CONTEXT_TOKENS,
+                    "{} {}: about {prompt_tokens} prompt tokens",
+                    suite.name,
+                    task.id
+                );
+            }
+        }
+    }
 }
