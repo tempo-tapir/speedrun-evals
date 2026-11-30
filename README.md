@@ -32,7 +32,7 @@ nix --extra-experimental-features 'nix-command flakes' run github:vrinek/speedru
 SHA-256) and runs the benchmark three times, restarting the runtime in between.
 Each run writes its own file,
 `results/<your-hardware>/<model>--<benchmark>--<time>.json`. Use `--runs N` for
-a different number of runs.
+a different number of runs, and `--benchmark hard` for the harder benchmark.
 
 For numbers worth comparing, close other heavy programs first. The tool refuses
 to start when the model does not fit in the GPU memory that is free, because
@@ -44,8 +44,11 @@ the runtime would then quietly run part of it on the CPU.
 - GPUs work through Mesa's Vulkan drivers: AMD and Intel. The proprietary
   NVIDIA driver is not supported yet; without a usable GPU the run uses the CPU
   and the result says so.
-- The only benchmark so far, `quick`, is a small sanity check that strong
-  models all pass. Harder benchmarks are the most useful thing to contribute.
+- Two benchmarks so far. `quick` is a small sanity check that strong models
+  all pass. `hard` asks for many careful steps per task (arithmetic, logic
+  puzzles, Python code reading, exact instructions, long inputs) and should
+  keep good models well below 100%; that is an estimate until results arrive.
+  More benchmarks are the most useful thing to contribute.
 
 ## Submit your result
 
